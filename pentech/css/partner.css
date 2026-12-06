@@ -1,0 +1,61 @@
+/* 협력기업: 협약사 리스트 · 함께한 기업·기관 (협약 문의는 support.css 폼을 함께 씀) */
+.pt-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 0; margin-top: 36px; border-top: 2px solid var(--navy); }
+.pt-stats div { padding: 22px 0 4px; }
+.pt-stats div + div { padding-left: 32px; border-left: 1px solid var(--line); }
+.pt-stats dt { font-size: 16px; font-weight: 700; color: var(--ink-2); }
+.pt-stats dd { margin-top: 6px; font-size: 52px; font-weight: 900; color: var(--navy); line-height: 1; }
+.pt-stats small { font-size: 18px; margin-left: 4px; }
+
+.pt-tools { display: grid; gap: 14px; margin-top: 44px; }
+.pt-regions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pt-regions .seg-btn { height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.pt-regions .seg-btn span { margin-left: 3px; opacity: .65; }
+.pt-regions .seg-btn[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.pt-search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.pt-search { flex: 1; min-width: 240px; }
+.pt-search-row .btn { height: auto; min-height: 60px; }
+.pt-count { margin-top: 18px; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+
+.pt-table-wrap { margin-top: 12px; background: #fff; border-radius: 22px; overflow: hidden; }
+.pt-table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.pt-table th { text-align: left; padding: 16px 18px; font-size: 15px; font-weight: 800; color: var(--navy); background: var(--navy-tint); }
+.pt-table td { padding: 16px 18px; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-2); line-height: 1.55; }
+.pt-table tr:hover td { background: #FAFBFE; }
+.c-no { width: 64px; color: #5F6278 !important; }
+.c-region { width: 120px; }
+.c-name { width: 24%; font-weight: 800; color: var(--ink) !important; }
+.c-tel { width: 150px; white-space: nowrap; }
+.c-tel a { font-weight: 700; color: var(--navy); }
+.region-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--navy-tint); color: var(--navy); font-size: 14px; font-weight: 800; white-space: nowrap; }
+
+/* 함께한 기업 · 기관 */
+.tg { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+.tg-group { background: #fff; border-radius: 24px; padding: 32px; }
+.tg-group h3 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.tg-list li { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.tg-list li:last-child { border-bottom: 0; }
+.tg-date { grid-row: span 2; font-size: 15px; font-weight: 800; color: #5F6278; padding-top: 2px; }
+.tg-list strong { font-size: 18px; font-weight: 800; color: var(--ink); }
+.tg-kind { font-size: 15px; color: var(--ink-2); }
+.tg-note { margin-top: 14px; font-size: 15px; color: #5F6278; }
+
+@media (max-width: 860px) {
+  .tg { grid-template-columns: 1fr; }
+  /* 표 → 카드 */
+  .pt-table thead { display: none; }
+  .pt-table, .pt-table tbody, .pt-table tr, .pt-table td { display: block; width: 100%; }
+  .pt-table tr { padding: 18px 18px 16px; border-top: 1px solid var(--line); }
+  .pt-table tr:first-child { border-top: 0; }
+  .pt-table td { padding: 0; border: 0; }
+  .pt-table .c-no { display: none; }
+  .pt-table .c-region { margin-bottom: 8px; }
+  .pt-table .c-name { font-size: 17px; }
+  .pt-table .c-tel { margin-top: 4px; }
+  .pt-table .c-addr { margin-top: 4px; font-size: 15px; }
+}
+@media (max-width: 560px) {
+  .pt-stats dd { font-size: 40px; }
+  .pt-search-row .btn { width: 100%; min-height: 52px; }
+  .tg-group { padding: 22px 18px; }
+  .tg-list li { grid-template-columns: 76px minmax(0, 1fr); }
+}

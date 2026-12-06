@@ -1,0 +1,171 @@
+/* 펜테크 공통: 색, 글꼴, 상단바, 푸터 */
+:root {
+  --navy: #181C61;          /* pentech.kr 로고 색 */
+  --navy-deep: #10134A;
+  --navy-tint: #ECEDF6;
+  --ink: #16182B;
+  --ink-2: #4A4D63;
+  --line: #DCDEE8;
+  --bg: #FFFFFF;
+  --bg-2: #F5F6FA;
+  --radius: 16px;
+  --wrap: 1280px;
+  --header-h: 76px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Malgun Gothic", sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid #5B8CFF; outline-offset: 2px; border-radius: 4px; }
+
+/* 버튼 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 52px; padding: 0 24px; border-radius: 999px;
+  font-size: 17px; font-weight: 700; white-space: nowrap;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-navy:hover { background: var(--navy-deep); }
+.btn-line { border: 2px solid var(--navy); color: var(--navy); background: #fff; }
+.btn-line:hover { background: var(--navy-tint); }
+.btn-white { background: #fff; color: var(--navy); }
+.btn-white:hover { background: var(--navy-tint); }
+.btn-ghost { border: 2px solid rgba(255,255,255,.55); color: #fff; }
+.btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+
+/* 상단바 */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--header-h); background: #fff; border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { height: 100%; display: flex; align-items: center; gap: 40px; }
+.logo, .header-cta { flex-shrink: 0; }
+.logo img { height: 40px; width: auto; }
+.gnb { flex: 1; height: 100%; }
+.gnb > ul { height: 100%; display: flex; gap: 8px; }
+.gnb > ul > li { position: relative; height: 100%; display: flex; align-items: center; }
+.gnb-top {
+  display: flex; align-items: center; height: 100%; padding: 0 16px;
+  font-size: 18px; font-weight: 700; color: var(--ink);
+  border-bottom: 3px solid transparent;
+}
+.gnb > ul > li:hover .gnb-top,
+.gnb > ul > li:focus-within .gnb-top { color: var(--navy); border-bottom-color: var(--navy); }
+/* 전체 펼침 메뉴: 상단바 메뉴에 마우스를 올리면 다섯 묶음의 하위 메뉴가 한꺼번에 펼쳐진다 */
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 330px;
+  background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  box-shadow: 0 24px 40px rgba(16, 19, 74, .10);
+  opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; pointer-events: none;
+}
+.gnb-sub {
+  position: absolute; top: 100%; left: 0; min-width: 100%; padding: 22px 0 0;
+  z-index: 1; opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.gnb-sub a { display: block; padding: 7px 16px; font-size: 16px; color: var(--ink-2); white-space: nowrap; border-radius: 8px; }
+.gnb-sub a:hover { background: var(--bg-2); color: var(--navy); }
+.gnb-sub small { display: block; font-size: 15px; color: #5F6278; }
+@media (min-width: 961px) {
+  .gnb > ul { gap: 4px; }
+  .gnb > ul > li { width: clamp(118px, 11.5vw, 168px); }
+  .gnb-sub { height: 330px; padding-right: 8px; }
+  .gnb-sub a { white-space: normal; padding: 7px 14px; }
+  .gnb-top { padding: 0 14px; }  /* 펼친 판 전체 높이만큼: 판 안에서 마우스를 움직여도 닫히지 않게 */
+  .site-header:has(.gnb:hover)::after,
+  .site-header:has(.gnb:focus-within)::after { opacity: 1; visibility: visible; }
+  .gnb:hover .gnb-sub,
+  .gnb:focus-within .gnb-sub { opacity: 1; visibility: visible; transform: none; }
+  .gnb > ul > li:hover .gnb-sub a:hover { color: var(--navy); }
+}
+
+.header-cta { display: flex; align-items: center; gap: 16px; }
+.header-tel { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+.header-tel svg { width: 20px; height: 20px; }
+.header-cta .btn { height: 46px; padding: 0 22px; font-size: 16px; }
+.menu-toggle { display: none; width: 46px; height: 46px; border-radius: 12px; align-items: center; justify-content: center; }
+.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+  display: block; width: 22px; height: 2px; background: var(--ink); position: relative; content: "";
+}
+.menu-toggle span::before { position: absolute; top: -7px; }
+.menu-toggle span::after { position: absolute; top: 7px; }
+
+@media (max-width: 1180px) {
+  .header-tel span { display: none; }
+  .gnb-top { padding: 0 10px; font-size: 17px; }
+  .site-header .wrap { gap: 20px; }
+}
+@media (max-width: 960px) {
+  .menu-toggle { display: flex; }
+  .header-cta { margin-left: auto; }
+  .gnb {
+    position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; height: auto;
+    background: #fff; overflow-y: auto; padding: 8px 24px 40px;
+    display: none;
+  }
+  .gnb.open { display: block; }
+  .gnb > ul { flex-direction: column; height: auto; gap: 0; }
+  .gnb > ul > li { display: block; height: auto; border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .gnb-top { height: auto; padding: 6px 0; font-size: 19px; border: 0; }
+  .gnb-sub {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    border: 0; box-shadow: none; padding: 4px 0 0; min-width: 0;
+    display: flex; flex-wrap: wrap; gap: 4px 0;
+  }
+  .gnb-sub li { width: 50%; }
+  .gnb-sub a { padding: 6px 0; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  .logo img { height: 32px; }
+  .header-cta .btn { height: 42px; padding: 0 16px; font-size: 15px; }
+  .header-tel { display: none; }
+}
+
+@media (max-width: 360px) {
+  .site-header .wrap { gap: 10px; }
+  .logo img { height: 26px; }
+  .header-cta { gap: 6px; }
+  .header-cta .btn { height: 38px; padding: 0 12px; font-size: 14px; }
+  .menu-toggle { width: 38px; height: 38px; }
+}
+
+/* 푸터 */
+.site-footer { background: var(--navy-deep); color: #C9CBE0; padding: 56px 0 40px; font-size: 16px; }
+.footer-top { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.15); }
+.footer-name { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 16px; }
+.footer-addr dt { color: #fff; font-weight: 700; margin-top: 10px; }
+.footer-tel { text-align: right; }
+.footer-tel p { color: #fff; font-size: 15px; }
+.footer-tel a { display: block; font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+.footer-bottom { padding-top: 24px; font-size: 15px; color: #8F92B3; }
+@media (max-width: 640px) { .footer-tel { text-align: left; } }
+
+/* 휴대폰: 화면 아래에 늘 보이는 전화 · 견적 문의 */
+.quick-bar { display: none; }
+@media (max-width: 960px) {
+  .quick-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); box-shadow: 0 -4px 18px rgba(16,19,74,.12); }
+  .quick-bar a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 14px; font-size: 17px; font-weight: 800; white-space: nowrap; }
+  .quick-tel { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  .quick-inq { background: var(--navy); color: #fff; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .gnb.open ~ .quick-bar, body:has(.gnb.open) .quick-bar { display: none; }
+}
+@media (max-width: 360px) { .quick-bar a { font-size: 15px; gap: 5px; } }

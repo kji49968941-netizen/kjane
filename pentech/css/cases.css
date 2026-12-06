@@ -1,0 +1,78 @@
+/* 시공사례 페이지: 큰 플레이어 + 시공 대상 고르기 + 영상 목록 */
+.cases .h2 { margin-bottom: 36px; }
+
+.case-stage { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 36px; align-items: end; background: #fff; border-radius: 28px; padding: 28px; }
+.case-player { position: relative; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; background: #000; }
+.case-player iframe, .case-poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.case-poster img { width: 100%; height: 100%; object-fit: cover; }
+.case-now { padding: 8px 8px 12px; }
+.case-now h3 { margin: 14px 0 18px; font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; line-height: 1.4; letter-spacing: -.02em; color: var(--ink); }
+.text-link { display: inline-block; font-size: 16px; font-weight: 700; color: var(--navy); border-bottom: 2px solid var(--navy); padding-bottom: 2px; }
+
+.play {
+  position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px;
+  border-radius: 50%; background: rgba(24, 28, 97, .88); transition: transform .2s, background .2s;
+}
+.play::after { content: ""; position: absolute; left: 24px; top: 18px; border-left: 18px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.play.big { width: 88px; height: 88px; margin: -44px 0 0 -44px; }
+.play.big::after { left: 35px; top: 26px; border-left-width: 26px; border-top-width: 18px; border-bottom-width: 18px; }
+.case-poster:hover .play, .vcard:hover .play { transform: scale(1.08); background: var(--navy); }
+
+.vchip { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--navy-tint); color: var(--navy); font-size: 14px; font-weight: 800; }
+
+/* 시공 대상 고르기 */
+.case-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 56px; }
+.case-filter .seg-btn { height: 48px; padding: 0 20px; border-radius: 999px; background: #fff; font-size: 16px; font-weight: 700; color: var(--ink-2); }
+.case-filter .seg-btn span { margin-left: 4px; opacity: .65; }
+.case-filter .seg-btn:hover { color: var(--navy); }
+.case-filter .seg-btn[aria-pressed="true"] { background: var(--navy); color: #fff; }
+
+/* 영상 목록 */
+.vgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 18px; margin-top: 24px; }
+.vgrid li { animation: vIn .4s ease both; }
+@keyframes vIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vgrid li { animation: none; } }
+.vcard { display: block; width: 100%; text-align: left; }
+.vthumb { position: relative; display: block; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #D9DBE6; }
+.vthumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.vcard:hover .vthumb img { transform: scale(1.04); }
+.vcard[aria-current="true"] .vthumb { outline: 4px solid var(--navy); outline-offset: -4px; }
+.vcard .vchip { margin-top: 12px; }
+.vtitle { display: -webkit-box; margin-top: 8px; font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--ink); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.channel-link { display: block; width: fit-content; margin: 40px auto 0; padding: 14px 28px; border-radius: 999px; border: 2px solid var(--navy); color: var(--navy); font-size: 16px; font-weight: 800; }
+.channel-link:hover { background: var(--navy); color: #fff; }
+
+@media (max-width: 1100px) {
+  .vgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .case-stage { grid-template-columns: 1fr; gap: 16px; padding: 16px; border-radius: 20px; }
+  .vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .vgrid { grid-template-columns: 1fr; }
+  .case-filter .seg-btn { height: 42px; padding: 0 14px; font-size: 15px; }
+  .play.big { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
+  .play.big::after { left: 27px; top: 20px; border-left-width: 20px; border-top-width: 14px; border-bottom-width: 14px; }
+}
+
+/* 현장 카드 (적용 사례) */
+.sites-sec + .cases { padding-top: 0; }
+.site-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.site { background: #fff; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.site-img { position: relative; aspect-ratio: 4/3; background: #D9DBE6; overflow: hidden; }
+.site-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.site:hover .site-img img { transform: scale(1.04); }
+.site-badge { position: absolute; left: 12px; top: 12px; padding: 5px 12px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 14px; font-weight: 800; }
+.site-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.site-body .vchip { align-self: flex-start; }
+.site-body h3 { font-size: 18px; font-weight: 800; line-height: 1.4; color: var(--ink); }
+.site-videos { display: grid; gap: 6px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.site-video { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--navy); }
+.site-video:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mini-play { flex: 0 0 auto; position: relative; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: var(--navy); }
+.mini-play::after { content: ""; position: absolute; left: 8px; top: 6px; border-left: 6px solid #fff; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.site.has-video { box-shadow: inset 0 0 0 2px var(--navy); }
+@media (max-width: 1100px) { .site-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .site-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .site-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .site-body { padding: 12px 12px 14px; } .site-body h3 { font-size: 15px; } }
